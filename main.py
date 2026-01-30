@@ -17,6 +17,8 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    draw_surf = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+
     clock = pygame.time.Clock()
     dt = 0
 
@@ -24,7 +26,6 @@ def main():
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
-    explosions = pygame.sprite.Group()
 
     AsteroidField.containers = (updatable)
     Asteroid.containers = (asteroids, updatable, drawable)
@@ -60,9 +61,13 @@ def main():
                     bullet.kill()
 
         screen.fill("black")
+        draw_surf.fill("black")
+
         for obj in drawable:
-            obj.draw(screen)
-        pygame.display.flip()
+            obj.draw(draw_surf)
+        
+        screen.blit(draw_surf, (0, 0))
+        pygame.display.update()
 
         dt = clock.tick(60) / 1000
 
